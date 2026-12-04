@@ -178,35 +178,21 @@
 
 
   /* ---------------- 섹션 넘김 ---------------- */
-  // 조금만 스크롤해도(휠 한 칸, 짧은 드래그) 진행 방향 섹션으로 '한 번에' 부드럽게 이동.
-  // 손을 뗄 때까지 기다리지 않고 제스처를 감지한 즉시 한 동작으로 움직여서 끊김이 없음.
-  // 화면보다 긴 섹션(초대글·오시는 길)은 안에서는 그냥 스크롤되고, 끝에 닿으면 다음 섹션으로 넘어감.
+  // 인트로 ↔ 초대글 사이만 '한 번에' 넘김: 조금만 스크롤해도(휠 한 칸, 짧은 드래그) 바로 한 동작으로 이동.
+  // 초대글부터 아래(일정·오시는 길·푸터)는 스냅 없이 자연스럽게 스크롤.
   const pager = (() => {
     const html = document.documentElement;
-    const footer = $('.footer');
+    const invitation = $('#invitation');
     let busy = false;
+    const invTop = () => Math.min(invitation.offsetTop, html.scrollHeight - window.innerHeight);
 
-    // 각 섹션이 머물 수 있는 스크롤 범위 [top, end] (화면보다 짧으면 top === end)
-    const stops = () => {
-      const maxY = html.scrollHeight - window.innerHeight;
-      return [...sections, footer].filter(Boolean).map((el) => {
-        const top = Math.min(el.offsetTop, maxY);
-        const end = Math.min(Math.max(top, el.offsetTop + el.offsetHeight - window.innerHeight), maxY);
-        return { top, end };
-      });
-    };
-
-    // dir 방향으로 넘길 목표 위치. 긴 섹션 안에서 아직 더 스크롤할 여지가 있으면 null(기본 스크롤)
+    // dir 방향으로 넘길 목표 위치. 인트로 구간이 아니면 null(기본 스크롤)
     function targetFor(y, dir) {
-      const list = stops();
-      const cur = list.find((s) => y >= s.top - 2 && y <= s.end + 2);
-      if (cur && (dir > 0 ? y < cur.end - 2 : y > cur.top + 2)) return null;
-      if (dir > 0) {
-        const next = list.find((s) => s.top > y + 2);
-        return next ? next.top : null;
-      }
-      const prev = list.filter((s) => s.end < y - 2).pop();
-      return prev ? prev.end : null;
+      if (!invitation) return null;
+      const t = invTop();
+      if (dir > 0 && y < t - 2) return t;
+      if (dir < 0 && y > 2 && y <= t + 2) return 0;
+      return null;
     }
 
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -216,14 +202,13 @@
       if (Math.abs(dist) < 1) return;
       if (reduceMotion.matches) { window.scrollTo(0, y); return; }
       busy = true;
-      html.classList.add('is-paging');          // 이동 중에는 CSS 스냅이 끼어들지 않게
       const dur = Math.min(900, Math.max(600, Math.abs(dist) * 0.6));
       const t0 = performance.now();
       const step = (now) => {
         const t = Math.min(1, (now - t0) / dur);
         window.scrollTo(0, from + dist * ease(t));
         if (t < 1) requestAnimationFrame(step);
-        else { html.classList.remove('is-paging'); busy = false; }
+        else busy = false;
       };
       requestAnimationFrame(step);
     }
@@ -266,6 +251,17 @@
       mode = 'done';
       go(target);
     }, { passive: false });
+
+    // 인트로와 초대글 사이 어중간한 위치에서 스크롤이 멈추면 가까운 쪽으로 정렬
+    let idle;
+    window.addEventListener('scroll', () => {
+      clearTimeout(idle);
+      idle = setTimeout(() => {
+        if (busy || !invitation) return;
+        const y = window.scrollY, t = invTop();
+        if (y > 2 && y < t - 2) go(y > t / 2 ? t : 0);
+      }, 160);
+    }, { passive: true });
 
     return { go, topOf: (el) => Math.min(el.offsetTop, html.scrollHeight - window.innerHeight) };
   })();

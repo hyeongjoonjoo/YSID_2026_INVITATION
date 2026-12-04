@@ -34,10 +34,8 @@
 }
 
 /* ---------- base ---------- */
-html.is-paging { scroll-snap-type: none; }
 *, *::before, *::after { box-sizing: border-box; }
 html {
-  scroll-snap-type: y mandatory;   /* 기본 스냅(키보드·JS 없을 때). 휠/터치 넘김은 main.js(pager) */
   -webkit-text-size-adjust: 100%;
   overscroll-behavior-y: none;
   background: var(--color-backdrop);
@@ -157,8 +155,6 @@ ul[role="list"] { list-style: none; margin: 0; padding: 0; }
 .section {
   position: relative;
   min-height: 100dvh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;          /* 빠르게 넘겨도 섹션을 건너뛰지 않음 */
 }
 
 /* 01_Intro */
@@ -305,7 +301,6 @@ ul[role="list"] { list-style: none; margin: 0; padding: 0; }
 
 /* 06_Footer */
 .footer {
-  scroll-snap-align: end;
   display: flex;
   align-items: flex-start;
   gap: var(--space-md);
