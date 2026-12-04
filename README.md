@@ -62,7 +62,12 @@ vercel.json    cleanUrls, assets 장기 캐시
 
 ## 피그마 연동
 
-- 피그마 파일: `<<FIGMA_URL>>` — TODO
+- 피그마 파일: https://www.figma.com/design/zOfBCtU8ZbAkYQp3rGjxgb
+  - `Invitation` 페이지: 섹션 프레임 6개 + 수정 규칙 메모
+  - `Components` 페이지: Tab, Tabbar, Button, Table Row, Event Row, Image Placeholder
+  - Variables `tokens` 컬렉션: 이름과 Web 코드 문법이 `style.css` 변수와 같음 (`color/bg` → `var(--color-bg)`)
+  - 텍스트 레이어 이름 = `content.json` 키 (예: `about.heading`), 이미지 레이어 이름 = `assets/img` 파일명
+  - 글꼴: 피그마에 Pretendard가 없어 Noto Sans KR로 대체. Pretendard를 설치하면 Text Styles에서 한 번에 교체
 - 피그마 Variables/Styles는 `style.css`의 `:root` 변수에 1:1로 매핑합니다. 변수 이름은 피그마 이름을 kebab-case로 바꾼 것입니다(`color/text/primary` → `--color-text-primary`).
 - 피그마 텍스트의 `{to}`, `{from}`은 각각 `<span data-to>`, `<span data-from>`이 됩니다.
 - 피그마가 수정되면 바뀐 프레임만 다시 읽고 해당 섹션의 CSS/HTML과 변수만 고칩니다.
