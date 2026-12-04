@@ -4,9 +4,9 @@
 순수 HTML/CSS/JS로 만들었으며 빌드 단계가 없습니다.
 
 ```
-https://도메인/?to=김민지
+https://ysidinvitation.vercel.app/?to=김민지
 → "김민지님을 … 초대합니다. / 주형준 드림"
-https://도메인/
+https://ysidinvitation.vercel.app/
 → "소중한 분을 … 초대합니다. / 주형준 드림"
 ```
 
@@ -21,13 +21,13 @@ https://도메인/
 
 ### 링크 만드는 법
 - `/make` 페이지에서 받는 사람 이름을 입력하면 링크가 만들어집니다. 이름을 한 줄에 하나씩 붙여넣으면 한꺼번에 만들 수 있습니다.
-- 직접 쓸 때는 `https://도메인/?to=이름` 형식입니다. 파라미터가 없으면 `content.json`의 `meta.defaultTo`('소중한 분')가 '님' 없이 쓰입니다.
+- 직접 쓸 때는 `https://ysidinvitation.vercel.app/?to=이름` 형식입니다. 파라미터가 없으면 `content.json`의 `meta.defaultTo`('소중한 분')가 '님' 없이 쓰입니다.
 - 이름은 앞뒤 공백을 지우고 최대 20자까지 표시합니다. 이름은 `textContent`로만 넣어 HTML이 실행되지 않습니다.
 
 ### 카톡 미리보기에 관해
 - OG 태그는 정적이라 **카톡 미리보기에는 받는 사람 이름이 나오지 않습니다**. 미리보기에는 공통 제목과 썸네일이 나오고, 이름은 링크를 연 뒤 페이지에서 보입니다. 이름이 들어간 동적 OG(`@vercel/og`)는 2차 작업입니다.
 - 썸네일이나 제목을 바꿨는데 카톡에 예전 미리보기가 나오면 [카카오 개발자 공유 디버거](https://developers.kakao.com/tool/debugger/sharing)에서 URL을 넣고 **캐시 초기화**를 누르세요.
-- `index.html`의 `og:image`, `og:url`은 절대 URL이어야 합니다. 도메인이 바뀌면 `https://YOUR-DOMAIN` 부분을 고치세요.
+- `index.html`의 `og:image`, `og:url`은 절대 URL이어야 합니다. 도메인이 바뀌면 `https://ysidinvitation.vercel.app` 부분을 고치세요.
 
 ## 파일 구조
 
@@ -103,4 +103,4 @@ npx serve .
 1. GitHub에 push한 뒤 Vercel에서 **Add New → Project → Import**. Framework Preset은 **Other**, Build Command와 Output Directory는 비워 둡니다.
 2. 또는 이 폴더에서 `npx vercel --prod`.
 
-배포 후 받은 도메인으로 `index.html`의 `https://YOUR-DOMAIN`을 바꾸고 다시 push하세요(OG 썸네일 절대 URL).
+현재 배포 주소: https://ysidinvitation.vercel.app (main에 push하면 자동 배포). 도메인이 바뀌면 `index.html`의 OG 주소를 바꾸고 다시 push하세요.
