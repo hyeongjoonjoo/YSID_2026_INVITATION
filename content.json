@@ -1,64 +1,38 @@
 {
-  "_comment": "TODO: <<TITLE>> <<DATES>> <<VENUE>> <<MAP_LINKS>> <<SNS>> <<DEFAULT_FROM>> 값을 채워 주세요. 이 파일만 고치면 텍스트가 바뀝니다.",
+  "_comment": "텍스트는 이 파일만 고치면 됩니다. {to}님 / {from} 은 URL 파라미터 이름으로 바뀝니다(피그마 표기와 같음). 줄바꿈은 \\n.",
   "meta": {
-    "title": "전시명",
-    "titleEn": "Exhibition Title",
+    "title": "Path Forward",
+    "subtitle": "연세대학교 디자인예술학부 산업디자인학전공 제22회 졸업전시회",
     "defaultTo": "소중한 분",
-    "defaultFrom": "전시 준비위원회"
+    "defaultFrom": "주형준"
   },
   "intro": {
-    "period": "2026.00.00 — 2026.00.00",
-    "venue": "전시 장소",
-    "scrollHint": "Scroll"
+    "period": "2026.12.11(FRI) — 2026.12.14(MON)",
+    "venue": "연세대학교 신촌캠퍼스 백양누리 B1 무악로터리홀",
+    "scrollHint": "SCROLL DOWN\nFOR MORE INFO"
   },
-  "about": {
-    "label": "About",
-    "heading": "전시 소개 제목",
-    "body": [
-      "전시 소개 첫 문단입니다. 전시의 주제와 기획 의도를 2~3문장으로 적어 주세요.",
-      "두 번째 문단입니다. 참여 작가, 작품 수, 관람 포인트 등을 적어 주세요."
+  "invitation": {
+    "letter": [
+      "안녕하세요, {to}님.",
+      "연세대학교 디자인예술학부에서 산업디자인을 공부하고 있는 {from}입니다.",
+      "아직 배워야 할 것이 많지만, 어느덧 학교에서의 배움을 마무리하고 그간의 고민과 노력의 결실을 선보이는 졸업전시에 참여하게 되었습니다.",
+      "이번 졸업작품은 학교에서의 배움뿐만 아니라, 그동안 제게 아낌없는 도움과 격려를 보내주신 많은 분들 덕분에 완성할 수 있었다고 생각합니다.",
+      "그렇기에 대학 생활의 한 챕터를 마무리하는 이 순간을 감사한 분들과 함께 나누고자 이렇게 초대장을 전합니다.",
+      "감사합니다.\n{from} 드림"
     ]
   },
   "schedule": {
-    "label": "Schedule",
-    "heading": "전시 일정",
-    "rows": [
-      { "label": "기간", "value": "2026.00.00(월) — 00.00(일)" },
-      { "label": "운영시간", "value": "10:00 — 18:00 (입장 마감 17:30)" },
-      { "label": "휴관", "value": "없음" },
-      { "label": "관람료", "value": "무료" }
-    ],
-    "eventsHeading": "특별 일정",
-    "events": [
-      { "date": "00.00(금)", "time": "17:00", "title": "오프닝 리셉션" },
-      { "date": "00.00(토)", "time": "14:00", "title": "작가와의 대화" }
-    ]
+    "dates": "12.11 FRI-12.14 MON",
+    "hours": "10:00 - 19:00",
+    "notice": "동문의 밤 행사로 12월 11일(금요일)엔\n17시까지만 운영됩니다."
   },
   "location": {
-    "label": "Location",
-    "heading": "오시는 길",
-    "venue": "전시 장소명",
-    "address": "서울특별시 ○○구 ○○로 00, 0층",
-    "transit": [
-      "지하철 0호선 ○○역 0번 출구 도보 5분",
-      "버스 000, 000번 ○○ 정류장 하차"
-    ],
-    "parking": "건물 내 주차 가능 (2시간 무료) / 주차 공간이 협소하니 대중교통을 이용해 주세요.",
-    "naverMap": "https://map.naver.com/",
-    "kakaoMap": "https://map.kakao.com/"
-  },
-  "floor": {
-    "label": "Floor Guide",
-    "heading": "층별 안내",
-    "floors": [
-      { "name": "1F", "desc": "1층 안내 문구 (예: 메인 전시장, 안내데스크)" },
-      { "name": "2F", "desc": "2층 안내 문구 (예: 영상관, 라운지)" }
-    ]
+    "directions": "연세대학교 신촌캠퍼스 정문을 통과해 백양로를 따라\n독수리 상 앞에 위치한 백양누리 입구로 들어오시면\n보이는 무악로터리홀에서 전시가 진행됩니다."
   },
   "footer": {
-    "sns": [
-      { "label": "Instagram", "url": "https://instagram.com/" }
-    ],
-    "copyright": "© 2026 Exhibition"
+    "org": "연세대학교 디자인예술학부\n산업디자인학전공 제22회 졸업전시회",
+    "snsLabel": "Instagram",
+    "snsHandle": "@ysidgradshow",
+    "snsUrl": "https://www.instagram.com/ysidgradshow/"
   }
 }

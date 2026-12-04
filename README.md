@@ -5,7 +5,7 @@
 
 ```
 https://도메인/?from=나승환&to=주형준
-→ "주형준님, 나승환이 초대합니다"
+→ "주형준님을 … 초대합니다. / 나승환 드림"
 ```
 
 ## 수정 방법
@@ -42,16 +42,18 @@ vercel.json    cleanUrls, assets 장기 캐시
 
 ### 에셋 파일명 (이 이름 그대로 덮어쓰기)
 
-| 파일 | 크기(1x) | 쓰이는 곳 |
+| 파일 | 피그마 레이어 | 쓰이는 곳 |
 |---|---|---|
-| `assets/video/intro.webm`, `intro.mp4` | 1920 폭 | 인트로 배경 (화면 폭 768px 이상) |
-| `assets/video/intro-720.mp4` | 1280 폭 | 인트로 배경 (768px 미만, 모바일) |
-| `assets/poster.webp` | 1280 폭 | 영상 로딩 전 포스터 |
-| `assets/img/key-visual.webp` / `@2x` | 390×488 | 소개 |
-| `assets/img/map.webp` / `@2x` | 390×390 | 오시는 길 약도 |
-| `assets/img/floor-1f.webp`, `floor-2f.webp` / `@2x` | 390×260 | 층별 안내 |
-| `assets/img/logo.svg` | 120×32 | 푸터 로고 |
-| `assets/og.jpg` | 1200×630 | 공유 썸네일 |
+| `assets/img/bg.webp`, `bg-sm.webp` | 자산 2@4x 1 | 고정 배경(하늘빛 + 빛줄기). 1000 / 500px 폭 |
+| `assets/img/logo-path-forward.svg` | 자산 1 1 | 인트로 로고 |
+| `assets/video/intro.webm`, `intro.mp4`, `intro-720.mp4` + `assets/poster.webp` | 02_Invitation › Rectangle 2 (영상 채우기) | INVITATION 영상 (350×384, 라운드 15) |
+| `assets/img/map.svg` | 04_Location › Frame 939 | 약도 (SVG, 글자는 아웃라인) |
+| `assets/img/location.webp` / `@2x` | 04_Location › image 11234917 | 백양누리 입구 사진 (340×227) |
+| `assets/og.jpg` | — | 공유 썸네일 1200×630 (배경 + 로고) |
+
+**영상:** 피그마의 영상 채우기는 MCP로 내보낼 수 없습니다. 원본 영상을 `scripts/compress.sh 원본.mov`로 압축하면 위 영상 파일과 포스터가 같은 이름으로 만들어집니다.
+
+**폰트:** Pretendard(CDN)와 Pyeojin Gothic(산돌, OFL)을 씁니다. Pyeojin Gothic은 CDN이 없으니 [산돌구름](https://www.sandollcloud.com/free-font/22151/Pyeojin-Gothic)에서 받아 woff2로 바꾼 뒤 `assets/fonts/PyeojinGothic-Regular.woff2`에 넣고 `style.css`의 `@font-face` url() 주석을 해제하세요. 넣기 전에는 Pretendard로 표시됩니다.
 
 이미지 비율이 위와 다르면 `index.html`의 해당 `<img>`의 `width`/`height`도 맞춰 주세요(레이아웃 밀림 방지).
 지금 들어 있는 파일은 전부 회색 placeholder입니다.
@@ -76,12 +78,13 @@ vercel.json    cleanUrls, assets 장기 캐시
 
 | 피그마 프레임 | 섹션 `id` | 탭 이름 | 내용 |
 |---|---|---|---|
-| `01_Intro` | `intro` | 인트로 | 배경 영상 + 초대 타이포 |
-| `02_About` | `about` | 소개 | 키비주얼 + 소개 글 |
-| `03_Schedule` | `schedule` | 시간 | 일정 표, 특별 일정 |
-| `04_Location` | `location` | 오시는 길 | 약도, 주소, 지도앱 버튼, 교통·주차 |
-| `05_Floor` | `floor` | 층별 안내 | 층별 평면도 |
-| `06_Footer` | (footer) | — | SNS, 링크 복사, 로고 |
+| `01_Intro` | `intro` | (탭바 숨김) | 배경 + 초대 문구 + Path Forward 로고 + 기간·장소 |
+| `02_Invitation` | `invitation` | INVITATION | 영상 + 초대의 글 |
+| `03_Schedule` | `schedule` | SCHEDULE | 기간, 운영시간, 공지 |
+| `04_Location` | `location` | LOCATION | 약도, 입구 사진, 찾아오는 길 |
+| `06_Footer` | (footer) | — | 주최, 인스타그램 |
+
+**전환 효과:** 인트로 → INVITATION은 스크롤 진행도(`--p`)에 맞춰 배경이 위로 올라가며 블러 사본으로 크로스페이드되고, 인트로 글자는 블러되며 사라지고, 탭바가 블러와 함께 내려옵니다. 다른 섹션은 들어올 때마다 요소가 블러+페이드+슬라이드로 순서대로 드러납니다(`[data-reveal]`). `prefers-reduced-motion`이면 꺼집니다.
 
 (피그마 프레임 이름이 다르면 이 표를 실제 이름으로 고쳐 주세요.)
 
