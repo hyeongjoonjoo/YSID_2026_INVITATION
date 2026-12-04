@@ -51,9 +51,9 @@ vercel.json    cleanUrls, assets 장기 캐시
 | `assets/img/location.webp` / `@2x` | 04_Location › image 11234917 | 백양누리 입구 사진 (340×227) |
 | `assets/og.jpg` | — | 공유 썸네일 1200×630 (배경 + 로고) |
 
-**영상:** 피그마의 영상 채우기는 MCP로 내보낼 수 없습니다. 원본 영상을 `scripts/compress.sh 원본.mov`로 압축하면 위 영상 파일과 포스터가 같은 이름으로 만들어집니다.
+**영상:** 피그마의 영상 채우기는 MCP로 내보낼 수 없어 원본 파일로 넣습니다. 원본 영상을 `scripts/compress.sh 원본.mov`로 압축하면 위 영상 파일과 포스터가 같은 이름으로 만들어집니다.
 
-**폰트:** Pretendard(CDN)와 Pyeojin Gothic(산돌, OFL)을 씁니다. Pyeojin Gothic은 CDN이 없으니 [산돌구름](https://www.sandollcloud.com/free-font/22151/Pyeojin-Gothic)에서 받아 woff2로 바꾼 뒤 `assets/fonts/PyeojinGothic-Regular.woff2`에 넣고 `style.css`의 `@font-face` url() 주석을 해제하세요. 넣기 전에는 Pretendard로 표시됩니다.
+**폰트:** 전부 Pretendard(CDN)입니다. 피그마의 Pyeojin Gothic 문구도 웹에서는 Pretendard로 통일했습니다(크기·자간은 피그마 값 유지).
 
 이미지 비율이 위와 다르면 `index.html`의 해당 `<img>`의 `width`/`height`도 맞춰 주세요(레이아웃 밀림 방지).
 지금 들어 있는 파일은 전부 회색 placeholder입니다.

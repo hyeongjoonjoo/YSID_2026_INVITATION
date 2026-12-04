@@ -13,7 +13,6 @@
 
   /* font */
   --font-family-base: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  --font-family-pyeojin: "Pyeojin Gothic", var(--font-family-base);
   --font-size-caption: 13px;
 
   /* spacing / radius */
@@ -35,16 +34,6 @@
   --p: 0; /* 인트로 → 초대글 스크롤 진행도 (main.js가 0~1로 갱신) */
 }
 
-/* Pyeojin Gothic(산돌, OFL). TODO: 폰트 파일을 assets/fonts/에 넣고 아래 url() 주석을 해제
-   https://www.sandollcloud.com/free-font/22151/Pyeojin-Gothic */
-@font-face {
-  font-family: "Pyeojin Gothic";
-  src: local("Pyeojin Gothic"), local("PyeojinGothic-Regular")
-       /* , url("assets/fonts/PyeojinGothic-Regular.woff2") format("woff2") */;
-  font-weight: 400;
-  font-display: swap;
-}
-
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html {
@@ -64,7 +53,6 @@ img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 p, h1, figure { margin: 0; }
 ul[role="list"] { list-style: none; margin: 0; padding: 0; }
-.font-pyeojin { font-family: var(--font-family-pyeojin); }
 
 .page {
   position: relative;
