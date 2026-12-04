@@ -31,15 +31,15 @@
   --motion-duration: 900ms;
   --motion-stagger: 120ms;
   --motion-ease: cubic-bezier(.2, .7, .2, 1);
-  --p: 0; /* 인트로 → 초대글 스크롤 진행도 (main.js가 0~1로 갱신) */
 }
 
 /* ---------- base ---------- */
-html.js { scroll-snap-type: none; } /* 방향 기반 섹션 넘김은 main.js(snapAssist)가 담당 */
+html.is-paging { scroll-snap-type: none; }
 *, *::before, *::after { box-sizing: border-box; }
 html {
-  scroll-snap-type: y mandatory;   /* JS가 없을 때의 대체 동작 */
+  scroll-snap-type: y mandatory;   /* 기본 스냅(키보드·JS 없을 때). 휠/터치 넘김은 main.js(pager) */
   -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
   background: var(--color-backdrop);
 }
 body {
@@ -62,6 +62,7 @@ ul[role="list"] { list-style: none; margin: 0; padding: 0; }
 }
 
 /* ---------- 고정 배경 ---------- */
+.backdrop, .intro { --p: 0; } /* 인트로 → 초대글 스크롤 진행도 (main.js가 이 두 요소에만 0~1로 갱신) */
 .backdrop {
   position: fixed;
   top: 0;
