@@ -220,7 +220,8 @@ ul[role="list"] { list-style: none; margin: 0; padding: 0; }
 
 /* 02_Invitation */
 .invitation {
-  padding: calc(var(--tabbar-height) + 23px) var(--space-md) 54px;
+  /* 아래 여백: 글 마지막 줄을 화면 중간쯤에서 편하게 읽고 멈출 수 있게 */
+  padding: calc(var(--tabbar-height) + 23px) var(--space-md) max(180px, 28dvh);
 }
 .invitation__media {
   aspect-ratio: 350 / 384;

@@ -231,16 +231,18 @@
     // 휠 / 트랙패드: 한 번의 연속 입력(관성 포함)당 한 섹션만 이동
     let lastWheel = 0;
     let streamUsed = false;
+    let streamNative = false;  // 이번 입력이 긴 섹션 안 스크롤이었으면, 끝에 닿아도 같은 입력으로는 안 넘김
     window.addEventListener('wheel', (e) => {
       if (e.ctrlKey) return;                     // 핀치 줌
       const now = performance.now();
-      if (now - lastWheel > 220) streamUsed = false;
+      if (now - lastWheel > 220) { streamUsed = false; streamNative = false; }
       lastWheel = now;
       if (busy || streamUsed) { e.preventDefault(); return; }
       if (Math.abs(e.deltaY) < 2) return;
       const target = targetFor(window.scrollY, Math.sign(e.deltaY));
-      if (target === null) return;
+      if (target === null) { streamNative = true; return; }
       e.preventDefault();
+      if (streamNative) return;
       streamUsed = true;
       go(target);
     }, { passive: false });
