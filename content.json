@@ -1,0 +1,64 @@
+{
+  "_comment": "TODO: <<TITLE>> <<DATES>> <<VENUE>> <<MAP_LINKS>> <<SNS>> <<DEFAULT_FROM>> 값을 채워 주세요. 이 파일만 고치면 텍스트가 바뀝니다.",
+  "meta": {
+    "title": "전시명",
+    "titleEn": "Exhibition Title",
+    "defaultTo": "소중한 분",
+    "defaultFrom": "전시 준비위원회"
+  },
+  "intro": {
+    "period": "2026.00.00 — 2026.00.00",
+    "venue": "전시 장소",
+    "scrollHint": "Scroll"
+  },
+  "about": {
+    "label": "About",
+    "heading": "전시 소개 제목",
+    "body": [
+      "전시 소개 첫 문단입니다. 전시의 주제와 기획 의도를 2~3문장으로 적어 주세요.",
+      "두 번째 문단입니다. 참여 작가, 작품 수, 관람 포인트 등을 적어 주세요."
+    ]
+  },
+  "schedule": {
+    "label": "Schedule",
+    "heading": "전시 일정",
+    "rows": [
+      { "label": "기간", "value": "2026.00.00(월) — 00.00(일)" },
+      { "label": "운영시간", "value": "10:00 — 18:00 (입장 마감 17:30)" },
+      { "label": "휴관", "value": "없음" },
+      { "label": "관람료", "value": "무료" }
+    ],
+    "eventsHeading": "특별 일정",
+    "events": [
+      { "date": "00.00(금)", "time": "17:00", "title": "오프닝 리셉션" },
+      { "date": "00.00(토)", "time": "14:00", "title": "작가와의 대화" }
+    ]
+  },
+  "location": {
+    "label": "Location",
+    "heading": "오시는 길",
+    "venue": "전시 장소명",
+    "address": "서울특별시 ○○구 ○○로 00, 0층",
+    "transit": [
+      "지하철 0호선 ○○역 0번 출구 도보 5분",
+      "버스 000, 000번 ○○ 정류장 하차"
+    ],
+    "parking": "건물 내 주차 가능 (2시간 무료) / 주차 공간이 협소하니 대중교통을 이용해 주세요.",
+    "naverMap": "https://map.naver.com/",
+    "kakaoMap": "https://map.kakao.com/"
+  },
+  "floor": {
+    "label": "Floor Guide",
+    "heading": "층별 안내",
+    "floors": [
+      { "name": "1F", "desc": "1층 안내 문구 (예: 메인 전시장, 안내데스크)" },
+      { "name": "2F", "desc": "2층 안내 문구 (예: 영상관, 라운지)" }
+    ]
+  },
+  "footer": {
+    "sns": [
+      { "label": "Instagram", "url": "https://instagram.com/" }
+    ],
+    "copyright": "© 2026 Exhibition"
+  }
+}

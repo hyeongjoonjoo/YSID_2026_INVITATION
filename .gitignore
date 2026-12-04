@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+.vercel/
+*.log
+# 압축 전 원본 영상은 저장소에 넣지 않음
+assets/video/src/
+*.mov

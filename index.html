@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>초대합니다 | 전시명</title>
+  <meta name="description" content="전시명 온라인 초대장">
+  <meta name="theme-color" content="#111111">
+
+  <!-- 공유 / OG — TODO: 배포 도메인이 정해지면 https://YOUR-DOMAIN 부분을 실제 도메인으로 교체 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="전시명에 초대합니다">
+  <meta property="og:description" content="2026.00.00 — 2026.00.00 · 전시 장소">
+  <meta property="og:image" content="https://YOUR-DOMAIN/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://YOUR-DOMAIN/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="전시명에 초대합니다">
+  <meta name="twitter:image" content="https://YOUR-DOMAIN/assets/og.jpg">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <!-- Pretendard (CSS 안에 font-display: swap 포함). TODO: 피그마 지정 폰트가 있으면 교체 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preload" as="image" href="assets/poster.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <div class="page">
+
+    <!-- 상단 고정 탭바 -->
+    <nav class="tabbar" aria-label="섹션 이동">
+      <ul class="tabbar__list" role="list">
+        <li><a class="tabbar__tab" href="#intro" data-tab="intro">인트로</a></li>
+        <li><a class="tabbar__tab" href="#about" data-tab="about">소개</a></li>
+        <li><a class="tabbar__tab" href="#schedule" data-tab="schedule">시간</a></li>
+        <li><a class="tabbar__tab" href="#location" data-tab="location">오시는 길</a></li>
+        <li><a class="tabbar__tab" href="#floor" data-tab="floor">층별 안내</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- 01_Intro -->
+      <section id="intro" class="section intro" aria-label="초대">
+        <div class="intro__media media-ph" aria-hidden="true">
+          <!-- TODO: assets/video/intro.* 를 같은 파일명으로 교체 (scripts/compress.sh 사용 권장) -->
+          <video class="intro__video" autoplay muted loop playsinline preload="metadata"
+                 poster="assets/poster.webp" disableremoteplayback>
+            <source src="assets/video/intro.webm" type="video/webm" media="(min-width: 768px)">
+            <source src="assets/video/intro.mp4" type="video/mp4" media="(min-width: 768px)">
+            <source src="assets/video/intro-720.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="intro__inner">
+          <p class="intro__greet" data-reveal>
+            <strong class="name" data-to>소중한 분</strong>님,<br>
+            <strong class="name" data-from>전시 준비위원회</strong><span data-josa-from>가</span> 초대합니다
+          </p>
+          <h1 class="intro__title" data-reveal>
+            <span data-c="meta.title">전시명</span>
+            <span class="intro__title-en" data-c="meta.titleEn">Exhibition Title</span>
+          </h1>
+          <p class="intro__meta" data-reveal>
+            <span data-c="intro.period">2026.00.00 — 2026.00.00</span><br>
+            <span data-c="intro.venue">전시 장소</span>
+          </p>
+        </div>
+        <a class="intro__hint" href="#about" data-c="intro.scrollHint">Scroll</a>
+      </section>
+
+      <!-- 02_About -->
+      <section id="about" class="section" aria-labelledby="about-h">
+        <div class="section__inner">
+          <p class="eyebrow" data-reveal data-c="about.label">About</p>
+          <h2 id="about-h" class="h2" data-reveal data-c="about.heading">전시 소개 제목</h2>
+          <figure class="figure media-ph" data-reveal>
+            <!-- TODO: assets/img/key-visual(.webp, @2x.webp) 교체 -->
+            <img src="assets/img/key-visual.webp" srcset="assets/img/key-visual.webp 1x, assets/img/key-visual@2x.webp 2x"
+                 width="390" height="488" loading="lazy" decoding="async" alt="전시 키비주얼">
+          </figure>
+          <div class="body" data-reveal data-c-paras="about.body">
+            <p>전시 소개 첫 문단입니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03_Schedule -->
+      <section id="schedule" class="section" aria-labelledby="schedule-h">
+        <div class="section__inner">
+          <p class="eyebrow" data-reveal data-c="schedule.label">Schedule</p>
+          <h2 id="schedule-h" class="h2" data-reveal data-c="schedule.heading">전시 일정</h2>
+          <table class="table" data-reveal>
+            <tbody data-c-rows="schedule.rows" data-c-cols="label,value">
+              <tr><th scope="row">기간</th><td>2026.00.00 — 00.00</td></tr>
+              <tr><th scope="row">운영시간</th><td>10:00 — 18:00</td></tr>
+            </tbody>
+          </table>
+          <h3 class="h3" data-reveal data-c="schedule.eventsHeading">특별 일정</h3>
+          <table class="table table--events" data-reveal>
+            <tbody data-c-rows="schedule.events" data-c-cols="date,title,time">
+              <tr><th scope="row">00.00</th><td>오프닝 리셉션</td><td>17:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04_Location -->
+      <section id="location" class="section" aria-labelledby="location-h">
+        <div class="section__inner">
+          <p class="eyebrow" data-reveal data-c="location.label">Location</p>
+          <h2 id="location-h" class="h2" data-reveal data-c="location.heading">오시는 길</h2>
+          <figure class="figure media-ph" data-reveal>
+            <!-- TODO: assets/img/map(.webp, @2x.webp) 약도 교체 -->
+            <img src="assets/img/map.webp" srcset="assets/img/map.webp 1x, assets/img/map@2x.webp 2x"
+                 width="390" height="390" loading="lazy" decoding="async" alt="전시장 약도">
+          </figure>
+          <div class="place" data-reveal>
+            <p class="place__name" data-c="location.venue">전시 장소명</p>
+            <p class="place__addr" data-c="location.address" id="address">주소</p>
+          </div>
+          <div class="btns" data-reveal>
+            <a class="btn" data-c-href="location.naverMap" href="https://map.naver.com/" target="_blank" rel="noopener">네이버지도로 열기</a>
+            <a class="btn" data-c-href="location.kakaoMap" href="https://map.kakao.com/" target="_blank" rel="noopener">카카오맵으로 열기</a>
+            <button class="btn btn--ghost" type="button" data-copy-address>주소 복사</button>
+          </div>
+          <dl class="info" data-reveal>
+            <dt>대중교통</dt>
+            <dd><ul class="list" data-c-list="location.transit"><li>지하철 ○호선 ○○역</li></ul></dd>
+            <dt>주차</dt>
+            <dd data-c="location.parking">주차 안내</dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 05_Floor -->
+      <section id="floor" class="section" aria-labelledby="floor-h">
+        <div class="section__inner">
+          <p class="eyebrow" data-reveal data-c="floor.label">Floor Guide</p>
+          <h2 id="floor-h" class="h2" data-reveal data-c="floor.heading">층별 안내</h2>
+          <div class="floor" data-reveal>
+            <h3 class="h3" data-c="floor.floors.0.name">1F</h3>
+            <figure class="figure media-ph">
+              <img src="assets/img/floor-1f.webp" srcset="assets/img/floor-1f.webp 1x, assets/img/floor-1f@2x.webp 2x"
+                   width="390" height="260" loading="lazy" decoding="async" alt="1층 평면도">
+            </figure>
+            <p class="body" data-c="floor.floors.0.desc">1층 안내</p>
+          </div>
+          <div class="floor" data-reveal>
+            <h3 class="h3" data-c="floor.floors.1.name">2F</h3>
+            <figure class="figure media-ph">
+              <img src="assets/img/floor-2f.webp" srcset="assets/img/floor-2f.webp 1x, assets/img/floor-2f@2x.webp 2x"
+                   width="390" height="260" loading="lazy" decoding="async" alt="2층 평면도">
+            </figure>
+            <p class="body" data-c="floor.floors.1.desc">2층 안내</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <img class="footer__logo" src="assets/img/logo.svg" width="120" height="32" loading="lazy" decoding="async" alt="로고">
+      <ul class="footer__sns" role="list" data-c-links="footer.sns">
+        <li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+      <button class="btn" type="button" data-copy-link>초대장 링크 복사</button>
+      <p class="footer__copy" data-c="footer.copyright">© 2026 Exhibition</p>
+    </footer>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

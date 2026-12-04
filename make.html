@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>초대장 링크 만들기</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html { scroll-snap-type: none; }
+    .maker { padding: var(--space-xl) var(--space-md); display: flex; flex-direction: column; gap: var(--space-md); }
+    .maker h1 { font-size: var(--font-size-h2); line-height: var(--line-height-tight); }
+    .maker h2 { font-size: var(--font-size-h3); margin-top: var(--space-lg); }
+    .field { display: flex; flex-direction: column; gap: var(--space-2xs); font-weight: var(--font-weight-bold); font-size: 14px; }
+    .field input, .field textarea {
+      font: inherit; font-weight: 400; font-size: 16px; padding: 12px;
+      border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface);
+    }
+    .field textarea { min-height: 140px; resize: vertical; }
+    .out { padding: 12px; border-radius: var(--radius-sm); background: var(--color-surface); border: 1px dashed var(--color-line); word-break: break-all; font-size: 14px; min-height: 48px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs); }
+    .hint { font-size: var(--font-size-caption); color: var(--color-text-secondary); }
+    .bulk td { font-size: 13px; word-break: break-all; }
+    .bulk td:last-child { width: 64px; }
+    .bulk button { font: inherit; font-size: 12px; padding: 4px 8px; border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="maker">
+      <h1>초대장 링크 만들기</h1>
+
+      <label class="field">보내는 사람 (from)
+        <input id="from" maxlength="20" autocomplete="off" placeholder="예: 나승환">
+      </label>
+      <label class="field">받는 사람 (to)
+        <input id="to" maxlength="20" autocomplete="off" placeholder="예: 주형준">
+      </label>
+
+      <div class="out" id="out" aria-live="polite"></div>
+      <div class="row">
+        <button class="btn" type="button" id="copy">링크 복사</button>
+        <button class="btn btn--ghost" type="button" id="preview">미리보기</button>
+      </div>
+
+      <h2>여러 명 한 번에 만들기</h2>
+      <p class="hint">한 줄에 한 명씩 <code>보내는사람,받는사람</code> 형식으로 붙여넣으세요. 첫 줄이 <code>from,to</code>면 건너뜁니다.</p>
+      <label class="field">CSV
+        <textarea id="csv" placeholder="나승환,주형준&#10;나승환,김민지"></textarea>
+      </label>
+      <div class="row">
+        <button class="btn" type="button" id="bulk-make">일괄 생성</button>
+        <button class="btn btn--ghost" type="button" id="bulk-copy">결과 전체 복사</button>
+      </div>
+      <table class="table bulk"><tbody id="bulk-out"></tbody></table>
+    </main>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    const $ = (s) => document.querySelector(s);
+    const base = location.origin + '/';
+    const clean = (v) => Array.from(String(v || '').replace(/\s+/g, ' ').trim()).slice(0, 20).join('');
+
+    function makeLink(from, to) {
+      const q = [];
+      if (from) q.push('from=' + encodeURIComponent(from));
+      if (to) q.push('to=' + encodeURIComponent(to));
+      return base + (q.length ? '?' + q.join('&') : '');
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const t = $('.toast');
+      t.textContent = msg; t.classList.add('is-show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('is-show'), 1800);
+    }
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+      } catch (e) {}
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      document.body.append(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      if (!ok) window.prompt('아래 내용을 복사하세요', text);
+      return ok;
+    }
+
+    const current = () => makeLink(clean($('#from').value), clean($('#to').value));
+    const update = () => { $('#out').textContent = current(); };
+    $('#from').addEventListener('input', update);
+    $('#to').addEventListener('input', update);
+    update();
+
+    $('#copy').addEventListener('click', async () => { if (await copyText(current())) toast('링크를 복사했어요'); });
+    $('#preview').addEventListener('click', () => window.open(current(), '_blank', 'noopener'));
+
+    // CSV 일괄 생성
+    let bulk = [];
+    $('#bulk-make').addEventListener('click', () => {
+      bulk = $('#csv').value.split(/\r?\n/)
+        .map((line) => line.split(/[,\t]/).map(clean))
+        .filter(([f, t]) => f || t)
+        .filter(([f, t], i) => !(i === 0 && f.toLowerCase() === 'from' && (t || '').toLowerCase() === 'to'))
+        .map(([f, t]) => ({ from: f, to: t || '', url: makeLink(f, t) }));
+      const tbody = $('#bulk-out');
+      tbody.replaceChildren(...bulk.map((r) => {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th'); th.scope = 'row'; th.textContent = `${r.from} → ${r.to}`;
+        const td = document.createElement('td'); td.textContent = r.url;
+        const td2 = document.createElement('td');
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = '복사';
+        b.addEventListener('click', async () => { if (await copyText(r.url)) toast(`${r.to}님 링크 복사`); });
+        td2.append(b); tr.append(th, td, td2);
+        return tr;
+      }));
+      toast(`${bulk.length}개 생성했어요`);
+    });
+    $('#bulk-copy').addEventListener('click', async () => {
+      if (!bulk.length) return toast('먼저 일괄 생성을 눌러 주세요');
+      const text = ['from,to,url', ...bulk.map((r) => `${r.from},${r.to},${r.url}`)].join('\n');
+      if (await copyText(text)) toast('CSV 형식으로 복사했어요');
+    });
+  })();
+  </script>
+</body>
+</html>
