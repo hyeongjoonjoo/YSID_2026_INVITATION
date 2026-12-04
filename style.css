@@ -35,9 +35,10 @@
 }
 
 /* ---------- base ---------- */
+html.js { scroll-snap-type: none; } /* 방향 기반 섹션 넘김은 main.js(snapAssist)가 담당 */
 *, *::before, *::after { box-sizing: border-box; }
 html {
-  scroll-snap-type: y proximity;
+  scroll-snap-type: y mandatory;   /* JS가 없을 때의 대체 동작 */
   -webkit-text-size-adjust: 100%;
   background: var(--color-backdrop);
 }
@@ -156,6 +157,7 @@ ul[role="list"] { list-style: none; margin: 0; padding: 0; }
   position: relative;
   min-height: 100dvh;
   scroll-snap-align: start;
+  scroll-snap-stop: always;          /* 빠르게 넘겨도 섹션을 건너뛰지 않음 */
 }
 
 /* 01_Intro */
@@ -268,7 +270,27 @@ ul[role="list"] { list-style: none; margin: 0; padding: 0; }
 }
 .location__map, .location__photo { width: 100%; }
 .location__map img, .location__photo img { width: 100%; }
-.location__photo { margin-top: 19px; }
+.location__venue {
+  margin-top: 25px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 14.86px;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: #000;
+}
+.location__naver {
+  margin-top: 6px;               /* 피그마 간격 12px − 터치 영역 패딩 6px */
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14.86px;
+  letter-spacing: -0.04em;
+  color: #9d9d9d;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.location__photo { margin-top: 56px; } /* 피그마 62px − 위 링크 패딩 6px */
 .location__dir {
   margin-top: 27px;
   font-size: 11px;

@@ -171,20 +171,105 @@
       const target = document.getElementById(id);
       if (!target) return;
       ev.preventDefault();
+      window.__inviteAutoScroll && window.__inviteAutoScroll(1200);
       target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
       history.replaceState(null, '', location.pathname + location.search);
     });
   });
   $('.intro__hint')?.addEventListener('click', (ev) => {
     ev.preventDefault();
+    window.__inviteAutoScroll && window.__inviteAutoScroll(1200);
     $('#invitation').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
   });
+
+
+  /* ---------------- 섹션 넘김: 조금만 스크롤해도 그 방향의 다음 섹션으로 ---------------- */
+  // 화면보다 긴 섹션(초대글·오시는 길)은 안에서 자유롭게 읽을 수 있고, 경계를 넘는 순간 방향대로 넘어간다.
+  (function snapAssist() {
+    const THRESHOLD = () => Math.max(40, window.innerHeight * 0.06);
+    let startY = window.scrollY;
+    let idleTimer = 0;
+    let touching = false;
+    let autoScrolling = false;
+    let autoTimer = 0;
+
+    // 각 섹션의 자유 스크롤 구간 [top, top + (높이 - 화면높이)]
+    function ranges() {
+      const vh = window.innerHeight;
+      const max = document.documentElement.scrollHeight - vh;
+      const r = sections.map((s) => {
+        const top = s.offsetTop;
+        return [top, Math.min(max, top + Math.max(0, s.offsetHeight - vh))];
+      });
+      r.push([max, max]); // 맨 끝(푸터)
+      return r;
+    }
+
+    function target(y, dir) {
+      const r = ranges();
+      for (let i = 0; i < r.length; i++) {
+        const [a, b] = r[i];
+        if (y >= a - 1 && y <= b + 1) return null;          // 섹션 안에서 읽는 중 → 그대로
+        const next = r[i + 1];
+        if (next && y > b && y < next[0]) {                   // 두 섹션 사이에 걸쳐 있음
+          if (dir > 0) return (y - b) > THRESHOLD() ? next[0] : b;
+          if (dir < 0) return (next[0] - y) > THRESHOLD() ? b : next[0];
+          return (y - b) < (next[0] - y) ? b : next[0];
+        }
+      }
+      return null;
+    }
+
+    function settle() {
+      if (touching || autoScrolling) return;
+      const y = window.scrollY;
+      const dir = Math.sign(y - startY);
+      const t = target(y, dir);
+      startY = y;
+      if (t == null || Math.abs(t - y) < 2) return;
+      autoScrolling = true;
+      window.scrollTo({ top: t, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      clearTimeout(autoTimer);
+      autoTimer = setTimeout(() => { autoScrolling = false; startY = window.scrollY; }, 900);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (autoScrolling) return;
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(settle, 140);
+    }, { passive: true });
+    if ('onscrollend' in window) {
+      window.addEventListener('scrollend', () => {
+        if (autoScrolling) { clearTimeout(autoTimer); autoScrolling = false; startY = window.scrollY; return; }
+        clearTimeout(idleTimer); settle();
+      });
+    }
+    window.addEventListener('touchstart', () => { touching = true; if (!autoScrolling) startY = window.scrollY; }, { passive: true });
+    window.addEventListener('touchend', () => { touching = false; clearTimeout(idleTimer); idleTimer = setTimeout(settle, 140); }, { passive: true });
+    // 탭/스크롤 힌트로 이동할 때는 보정하지 않음
+    window.__inviteAutoScroll = (ms = 900) => {
+      autoScrolling = true; clearTimeout(autoTimer);
+      autoTimer = setTimeout(() => { autoScrolling = false; startY = window.scrollY; }, ms);
+    };
+  })();
 
   /* ---------------- 영상 (초대글 섹션) ---------------- */
   const video = $('.invitation__video');
   if (video) {
     video.muted = true;
-    const tryPlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+    video.loop = false;
+    // 한 번 재생하고 마지막 프레임에서 멈춘다. 끝난 뒤에는 다시 보여도 재생하지 않음
+    let finished = false;
+    video.addEventListener('ended', () => {
+      finished = true;
+      // 일부 브라우저가 끝난 뒤 포스터로 돌아가는 것을 막기 위해 마지막 프레임 근처에 고정
+      if (video.duration) video.currentTime = Math.max(0, video.duration - 0.04);
+      video.pause();
+    });
+    const tryPlay = () => {
+      if (finished) return;
+      const p = video.play(); if (p && p.catch) p.catch(() => {});
+    };
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting) tryPlay(); else video.pause();
     }, { threshold: 0.2 }).observe(video);
