@@ -208,7 +208,7 @@
         const t = Math.min(1, (now - t0) / dur);
         window.scrollTo(0, from + dist * ease(t));
         if (t < 1) requestAnimationFrame(step);
-        else busy = false;
+        else { busy = false; if (invitation) updateArm(); }
       };
       requestAnimationFrame(step);
     }
@@ -217,7 +217,7 @@
     let lastWheel = 0;
     let streamUsed = false;
     let streamNative = false;  // 이번 입력이 긴 섹션 안 스크롤이었으면, 끝에 닿아도 같은 입력으로는 안 넘김
-    window.addEventListener('wheel', (e) => {
+    const onWheel = (e) => {
       if (e.ctrlKey) return;                     // 핀치 줌
       const now = performance.now();
       if (now - lastWheel > 220) { streamUsed = false; streamNative = false; }
@@ -230,16 +230,20 @@
       if (streamNative) return;
       streamUsed = true;
       go(target);
-    }, { passive: false });
+    };
 
     // 터치: 드래그 방향이 정해지는 순간 판단 → 섹션 이동이면 기본 스크롤을 막고 바로 이동
     let y0 = 0;
     let mode = null;
+    let touching = false;
     window.addEventListener('touchstart', (e) => {
+      touching = true;
       y0 = e.touches[0].clientY;
       mode = busy ? 'page' : null;
     }, { passive: true });
-    window.addEventListener('touchmove', (e) => {
+    window.addEventListener('touchend', () => { touching = false; }, { passive: true });
+    window.addEventListener('touchcancel', () => { touching = false; }, { passive: true });
+    const onTouchMove = (e) => {
       if (e.touches.length > 1) return;
       if (busy || mode === 'done') { e.cancelable && e.preventDefault(); return; }
       if (mode === 'native') return;
@@ -250,11 +254,33 @@
       e.cancelable && e.preventDefault();
       mode = 'done';
       go(target);
-    }, { passive: false });
+    };
+
+    // 스크롤을 막을 수 있는(non-passive) 리스너는 브라우저가 매 움직임마다 JS를 기다리게 해서 끊김의 원인.
+    // → 인트로~초대글 맨 위 구간에서만 붙이고, 그 아래로 내려가면 떼서 완전히 기본 스크롤로 둔다.
+    let armed = false;
+    function updateArm() {
+      const want = busy || window.scrollY <= invTop() + 2;
+      if (want === armed) return;
+      armed = want;
+      if (want) {
+        // 아래에서 기본 스크롤로 올라오던 중이면, 그 입력이 이어지는 동안은 넘기지 않음
+        lastWheel = performance.now(); streamNative = true; streamUsed = false;
+        if (touching) mode = 'native';
+        window.addEventListener('wheel', onWheel, { passive: false });
+        window.addEventListener('touchmove', onTouchMove, { passive: false });
+      } else {
+        window.removeEventListener('wheel', onWheel, { passive: false });
+        window.removeEventListener('touchmove', onTouchMove, { passive: false });
+      }
+    }
+    if (invitation) updateArm();
+    if (armed) streamNative = false;  // 첫 로드는 바로 넘길 수 있게
 
     // 인트로와 초대글 사이 어중간한 위치에서 스크롤이 멈추면 가까운 쪽으로 정렬
     let idle;
     window.addEventListener('scroll', () => {
+      if (invitation) updateArm();
       clearTimeout(idle);
       idle = setTimeout(() => {
         if (busy || !invitation) return;
